@@ -1,0 +1,601 @@
+/* style.css */
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* 패딩과 테두리를 너비에 포함 (아주 중요!) */
+}
+
+
+
+body {
+  font-family: 'Pretendard', sans-serif;
+  /* 깔끔한 기본 폰트 적용 */
+  color: #333;
+  line-height: 1.6;
+  cursor: none; /* 기본 마우스 커서 숨기기 */
+}
+
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px 30px;   /* 缩小上下内边距 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.95); /* 不透明背景 */
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);       /* 轻微阴影 */
+}
+
+#navbar .logo {
+  font-size: 1.2rem;    /* 缩小 logo 字体 */
+  font-weight: bold;
+}
+
+#navbar a {
+  font-size: 0.95rem;   /* 缩小导航文字 */
+  font-weight: 600;
+  color: #333;
+  text-decoration: none;
+}
+
+#navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+
+#big-title {
+  font-size: 12rem;          /* 初始超大字体 */
+  font-weight: 900;
+  transition: font-size 0.3s ease, transform 0.3s ease;
+}
+
+
+
+
+/* --- JS가 붙여줄 클래스 (스크롤이 내려갔을 때 변할 모습) --- */
+#navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+  /* 하얀색 반
+투명 배경 생성 */
+  padding: 15px 40px;
+  /* 메뉴 바가 살짝 얇아지는 효과 */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  /* 아래에 그림 자 생성 */
+}
+
+
+#hero {
+  height: 100vh;
+  background: url('images/project9.png') no-repeat center center;
+  background-size: cover;
+  position: relative;
+  color: #e9e4e4;
+}
+/* 初始状态：透明 */
+#hero,
+.hero-overlay h1,
+.hero-overlay p {
+  opacity: 0;
+}
+
+/* 渐显动画 */
+@keyframes fadeInHero {
+  from { opacity: 0; transform: scale(1.05); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+#hero {
+  animation: fadeInHero 1.5s ease forwards;
+}
+
+.hero-overlay h1 {
+  animation: fadeInHero 1.5s ease 0.3s forwards;
+}
+
+.hero-overlay p {
+  animation: fadeInHero 1.5s ease 0.6s forwards;
+}
+
+#hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45); /* 黑色半透明层 */
+  z-index: 0;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* 上下分布 */
+  padding: 100px 40px; /* 上下留白 */
+  text-align: center;
+}
+.hero-overlay h1 {
+  margin: 0;
+  line-height: 1.1;
+}
+.hero-overlay .line1 {
+  display: block;
+  font-size: 6rem;   /* 上半部分大字 */
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero-overlay .line2 {
+  display: block;
+  font-size: 10rem;  /* 名字更大，视觉焦点 */
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+.hero-overlay p {
+  font-size: 6rem;   /* 副标题也放大 */
+  font-weight: 600;
+  max-width: 2000px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+#hero h1 {
+  font-size: 5rem;          /* 大标题，强烈视觉冲击 */
+  font-weight: 800;         /* 粗体 */
+  letter-spacing: 2px;      /* 字间距拉开 */
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;               /* 确保在遮罩层上方 */
+  animation: fadeUp 1.5s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(60px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 2.3s ease forwards;
+}
+
+.fade-scale {
+  opacity: 0;
+  animation: fadeScale 2.3s ease forwards;
+}
+
+
+#hero p {
+    font-size: 1.1rem;
+    padding: 0 20px;
+  }
+
+.hero-overlay {
+  background-color: rgba(2, 2, 2, 0);
+  padding: 40px;
+  border-radius: 10px;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+
+
+  #hero p {
+  font-size: 1.5rem;        /* 副标题稍小 */
+  font-weight: 300;         /* 轻字体 */
+  line-height: 1.8;
+  max-width: 700px;         /* 控制宽度，避免太长 */
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  animation: fadeUp 1.5s ease 0.3s forwards;
+}
+
+
+#about {
+  padding: 100px 20px;
+  display: flex;
+  flex-direction: column;   /* 改成纵向排列 */
+  justify-content: center;
+  align-items: center;
+  gap: 30px;                /* 文字和图片之间的间距 */
+  max-width: 700px;
+  margin: 60px auto;
+  text-align: center;
+}
+
+
+.about-text {
+  font-size: 2rem;       /* 字体更大 */
+  font-weight: 600;      /* 更粗 */
+  line-height: 1.0;      /* 行距稍微加宽 */
+  color: #111;
+  margin-bottom: 30px;
+}
+
+
+.profile-img {
+  width: 300px;        /* 缩小图片 */
+  height: auto;
+  border-radius: 0;    /* 改为直角 */
+  display: block;
+  margin: 0 auto;
+}
+
+
+.about-text p {
+  font-size: 2rem;       /* 段落文字更大 */
+  font-weight: 600;      /* 段落文字更粗 */
+  margin-bottom: 16px;
+}
+
+
+.about-text span {
+  display: inline-block;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.about-text span.active {
+  transform: scale(1.4);   /* 放大 */
+  color: #101010;          /* 变色 */
+  font-weight: 900;
+}
+
+
+
+.about-text span.space {
+  display: inline-block;
+  width: 0.5em;   /* 给空格一个固定宽度 */
+}
+
+
+
+
+
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+
+#projects {
+  padding: 100px 20px;
+  background-color: #fff;
+  text-align: center;
+}
+
+
+#projects ul {
+  display: grid; /* 그리드 시작! */
+  /* 최소 300px 크기를 유지하되, 화면에 맞게 자동으로 칸을 나누는 마법의 코드 */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+  gap: 10px; /* 박스 사이 간격 */
+  list-style: none;
+  max-width: 90%;
+  margin: 50px auto;
+}
+
+/* 카드 — padding 제거, 이미지가 카드 전체를 채우게 */
+#projects li {
+  background-color: #111;
+  border-radius: 0px;
+  overflow: hidden;        /* 이미지/오버레이가 카드 밖으로 삐져나가지 않게 */
+  position: relative;      /* 오버레이의 absolute 기준점 */
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* 카드 전체를 감싸는 링크 */
+#projects li a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  position: relative;
+}
+
+/* 마우스를 올렸을 때 살짝 떠오르며 그림자 */
+#projects li:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* 호버 오버레이 — 평소엔 투명, 호버 시 어둡게 + 제목 표시 */
+.card-overlay {
+  position: absolute;
+  inset: 0;                /* top/right/bottom/left 0 을 한 번에 */
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: flex-end;   /* 제목을 카드 하단에 배치 */
+  padding: 28px;
+  transition: background 0.35s ease;
+}
+
+#projects li:hover .card-overlay {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* 오버레이 제목 — 평소엔 살짝 아래에 숨어있다가 호버 시 올라옴 */
+.card-overlay h3 {
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: bold;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+#projects li:hover .card-overlay h3 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ★ 11주차 변경점 ★
+   예전엔 'li:first-child' (첫 번째 카드)를 큰 카드로 만들었습니다.
+   이제 어떤 프로젝트가 대표작인지는 projects.json 의
+   "featured": true 가 결정하고, JS가 .featured 클래스를 붙입니다.
+   즉 'HTML 순서'가 아니라 '데이터'가 디자인을 결정합니다. */
+#projects li.featured {
+  grid-column: span 2; 
+  grid-row: span 2;
+}
+
+#projects li.featured img {
+  height: 100%;
+  min-height: 520px;
+}
+
+#projects li img {
+  width: 100%;
+  height: auto;          /* 不固定高度 */
+  object-fit: contain;   /* 保持完整显示 */
+  background-color: #000; /* 可选，避免黑框 */
+  border-radius: 0;
+}
+
+
+#projects li:hover img {
+  transform: scale(1.05);
+}
+
+
+#contact {
+  background-color: #222;
+  /* 아주 진한 회색 배경으로 끝맺음 강조 */
+  color: #fff;
+  /* 배경이 어두우니 글씨는 하얗게 */
+  padding: 80px 20px;
+  text-align: center;
+  /* 모든 내용물 가운데 정렬 */
+  display: flex;
+  /* 요소들을 세로로 정렬하기 위해 flex 사용 */
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  /* 제목, 글, 버튼 사이의 간격 */
+}
+
+#contact h2 {
+  font-size: 2rem;
+}
+
+#contact a {
+  display: inline-block;
+  background-color: #000000;
+  /* 파란색 버튼 */
+  color: white;
+  text-decoration: none;
+  /* 링크의 기본 밑줄 제거 */
+  padding: 15px 30px;
+  border-radius: 30px;
+  /* 버튼 모서리를 둥글게 */
+  font-weight: bold;
+  transition: background-color 0.3s;
+  /* 마우스 올렸을 때 부드럽게 색 변하기 준비 */
+}
+
+#contact a:hover {
+  background-color: #141414;
+  /* 마우스를 올리면 더 진한 파란색으로 변경 */
+}
+
+
+
+
+/* =========================================================
+   상세 페이지 (project.html) 스타일
+   ========================================================= */
+
+#project-detail {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 140px 20px 80px; /* 상단은 navbar 높이만큼 여유 */
+}
+
+/* 뒤로가기 링크 */
+.back-link {
+  display: inline-block;
+  margin-bottom: 40px;
+  color: #0e0e0e;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: opacity 0.2s;
+}
+
+.back-link:hover {
+  opacity: 0.7;
+}
+
+/* 상세 제목 */
+#detail-title {
+  font-size: 2.4rem;
+  font-weight: bold;
+  color: #111;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+/* 역할/기여도 */
+#detail-role {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 48px;
+}
+
+/* 상세 이미지들 */
+.project-layout {
+  display: flex;
+  gap: 40px;
+  height: 100vh;
+}
+
+.project-img {
+  flex: 60;                  /* 图片区域更宽 */
+  overflow-y: scroll;       /* 图片区域可滚动 */
+  scroll-snap-type: y mandatory;
+}
+
+.project-text {
+  flex: 0.5;   /* 文字区域占一倍宽度 */
+}
+
+
+#detail-images {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-img {
+  width: 100%;
+  height: auto;        /* 保持原始比例 */
+  object-fit: contain; /* 不裁剪，完整显示 */
+}
+
+
+.project-text {
+  flex: 0.4;                  /* 文字区域较窄 */
+  padding: 40px;
+  position: sticky;
+  top: 0;
+}
+
+
+
+
+/* 설명 본문 */
+#detail-description {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: #333;
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+  #project-detail {
+    padding: 120px 16px 60px;
+  }
+  #detail-title {
+    font-size: 1.7rem;
+  }
+}
+
+/* 우리가 만든 가짜 마우스 커서 디자인 */
+.custom-cursor {
+  position: fixed; 
+  top: 0; 
+  left: 0;
+  width: 20px; 
+  height: 20px;
+  background-color: #007bff; /* 파란색 지정 */
+  border-radius: 50%; 
+  z-index: 10000; 
+  pointer-events: none; /* 클릭 방해 금지 */
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  transform: translate(-50%, -50%); 
+}
+
+/* style.css 하단에 추가 */
+/* 1. 슬라이드 업 애니메이션 큐시트 작성 */
+@keyframes slideUpFade {
+  0% { 
+    opacity: 0; 
+    transform: translateY(40px); /* 40px 아래에서 시작 */
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); /* 원래 자리로 */
+  }
+}
+
+/* --- 화면이 작아졌을 때(모바일)의 반응형 처리 수정 --- */
+@media (max-width: 768px) {
+  #about {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  #projects ul {
+    /* 모바일에서는 그리드를 1칸으로 풀어서 세로로 나열되게 만듦 */
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto; /* 높이도 내용물에 맞게 자동 조절 */
+  }
+
+  /* 모바일에서는 대표작 카드도 가로/세로 1칸만 차지하도록 원상복구 */
+  #projects li.featured {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  
+  #projects li.featured img {
+    height: 250px; /* 모바일에서 이미지가 너무 거대해지지 않게 축소 */
+    min-height: auto;
+  }
+}
+
+
+.thumb.default {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: opacity 0.4s ease;
+}
+
+.thumb.hover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#projects li {
+  position: relative; /* 让 hover 图层覆盖 */
+}
+
+#projects li:hover .thumb.hover {
+  opacity: 1;
+}
+
+#projects li:hover .thumb.default {
+  opacity: 0;
+}
+

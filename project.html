@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Project — LIQIUSHI</title>
+</head>
+
+<body>
+  <div class="custom-cursor"></div>
+
+  <nav id="navbar">
+    <div class="logo">LIQIUSHI</div>
+    <ul>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+    </ul>
+  </nav>
+
+  <!--
+    이 파일은 모든 프로젝트가 공유하는 껍데기입니다.
+    project.js 가 URL의 ?id= 값을 읽고
+    projects.json 에서 해당 데이터를 찾아 아래 슬롯들을 채웁니다.
+  -->
+ <div id="project-detail">
+  <a href="index.html" class="back-link">← Back</a>
+
+  <div class="project-layout">
+    <div class="project-img">
+      <div id="detail-images">
+        <!-- JS 会插入多张 detailImages -->
+      </div>
+    </div>
+    <div class="project-text">
+      <h1 id="detail-title"></h1>
+      <p id="detail-role"></p>
+      <div id="detail-description"></div>
+    </div>
+  </div>
+</div>
+
+
+
+  <footer id="contact">
+    <h2>Let's Work Together</h2>
+    <p>새로운 프로젝트나 협업 문의는 언제나 환영합니다.</p>
+    <a href="mailto:email@university.ac.kr" class="contact-btn">이메일 보내기</a>
+    <p>© 2026. All rights reserved.</p>
+  </footer>
+
+  <script src="project.js"></script>
+</body>
+
+</html>
+

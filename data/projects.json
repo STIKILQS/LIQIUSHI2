@@ -1,0 +1,89 @@
+
+  [
+  {
+    "id": "project001",
+    "title": "Favorite concert",
+    "thumbnail": "images/project1.jpg",
+   "hoverImage": "images/project2-detai1-hover.jpg",
+    "role": "100%",
+    "featured": true,
+    "detailImages": [
+      "images/project2-detai1.jpg",
+      "images/project3-detai1.jpg",
+      "images/project4-detai1.jpg"
+    ],
+    "description": " 이것은 제가 가장 좋아하는 콘서트입니다. 이것은 Travis Scott의 콘서트로, 그의 콘서트 현장은 매우 흥분됩니다. 음악과 멜로디가 귀를 가득 채우고, 현장 특성 또한 신선하게 느껴집니다."
+    
+  },
+  {
+    "id": "project002",
+    "title": "Travel destination",
+    "thumbnail": "images/project6.jpg",
+    "hoverImage": "images/project5-hover.jpg",
+    "role": "100%",
+    "featured": false,
+    "detailImages": [
+      "images/project5.jpg",
+      "images/project7.jpg",
+      "images/project8.jpg"
+    ],
+    "description": "이곳은 제가 여행 다녀온 장소로, 홍대역과 빈티지 가게, 그리고 성수동에서 돌아다닌 의류 가게가 정말 매우 활기찼습니다."
+  },
+  {
+    "id": "project003",
+    "title": "Enjoying Good Food",
+    "thumbnail": "images/project10.jpg",
+    "hoverImage": "images/project11-hover.jpg",
+    "role": "100%",
+    "featured": false,
+    "detailImages": [
+      "images/project11.jpg",
+      "images/project12.jpg",
+      "images/project13.jpg"
+      
+    ],
+    "description": "제가 즐겨 먹었던 음식에는 일본식 꼬치구이, 소곱창 구이, 고기구이, 그리고 일본식 라면이 있습니다. 각 음식마다 정말 맛있고 저는 그것들을 매우 좋아합니다."
+  },
+  {
+    "id": "project004",
+    "title": "MY Hobby",
+    "thumbnail": "images/project4-detlai.jpg",
+    "hoverImage": "images/project16-hover.jpg",
+    "role": "100%",
+    "featured": false,
+    "detailImages": [
+      "images/project15.jpg",
+      "images/project16.jpg",
+      "images/project17.jpg"
+    ],
+    "description": "제 취미는 음악 듣기, 스트리트 댄스, 그리고 그림 그리기입니다. 그중 가장 좋아하는 것은 음악 듣기와 스트리트 댄스입니다. 저는 다양한 장르의 음악을 듣고, 다양한 스트리트 댄스 공연도 보러 다니는데, 정말 멋집니다."
+  },
+  {
+    "id": "project005",
+    "title": "Favorite film and TV Characters",
+    "thumbnail": "images/project18.jpg",
+    "hoverImage": "images/project20-hover.jpg",
+    "role": "100%",
+    "featured": false,
+    "detailImages": [
+      "images/project19.jpg",
+      "images/project20.jpg"
+    ],
+    "description": "제가 가장 좋아하는 영화는 《인터스텔라》입니다. 영화 속에서 보여주는 우주의 장면에 매료되었고, 영화가 현실 물리학 이론을 바탕으로 전개되어 어느 정도의 사실성이 있습니다. 모두에게 추천합니다."
+  },
+  {
+    "id": "project006",
+    "title": "Favorite Games",
+    "thumbnail": "images/projec21.jpg",
+    "hoverImage": "images/projet23-hover.jpg",
+    "role": "100%",
+    "featured": false,
+    "detailImages": [
+      "images/project23.jpg",
+      "images/project22.jpg",
+      "images/project24.jpg"
+    ],
+    "description": "이것은 제가 가장 좋아하는 게임 '리그 오브 레전드'입니다. 이 게임은 타워 디펜스 게임으로, 플레이어와 싸울 때 섬세한 조작뿐만 아니라 팀원과의 호흡도 필요해서 매우 재미있습니다."
+  }
+]
+   
